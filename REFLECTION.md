@@ -1,6 +1,5 @@
 # Reflection
 
-
 ## What worked
 
 **Building around a real business and real ground truth.** Working with a dealership that buys at the same auction
