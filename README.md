@@ -9,8 +9,8 @@ After the sale it grades itself against what was really bought.
 
 | | |
 |---|---|
-| 🎬 **Final presentation video** | [Watch on Google Drive](VIDEO_FINAL_LINK) |
-| 📣 **60-second promo** | [Watch on Google Drive](VIDEO_PROMO_LINK) |
+| 🎬 **Final presentation video** | [Watch on Google Drive](https://drive.google.com/file/d/1iUXW0uPyj2SIxVX5wqj4syH23kGA5gAP/view) (about 9.5 min) |
+| 📣 **60-second promo** (vertical, for a non-technical audience) | [Watch on Google Drive](https://drive.google.com/file/d/1Xf4vsmu360IKBsBpTucyxe1-B4oorF8X/view) |
 | 🧪 **Try it** | `cd app && npm install && npm run build`, then serve `app/dist/` ([details](#how-to-run-it)) |
 | 📝 **Reflection** | [REFLECTION.md](REFLECTION.md) |
 
