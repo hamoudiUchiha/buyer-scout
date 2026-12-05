@@ -1,0 +1,16 @@
+import fs from 'fs';
+import Papa from 'papaparse';
+import { onboard, buildWeek, closeWeek } from '../src/store.js';
+import { setBuyerCodes } from '../src/engine.js';
+import { detectKind } from '../src/parse.js';
+const rd = (f) => Papa.parse(fs.readFileSync('sample/' + f, 'utf8'), { header: true, skipEmptyLines: true }).data;
+setBuyerCodes(['R', 'J']);
+const inv = rd('sample-inventory.csv'), hist = rd('sample-purchase-history.csv'), run = rd('sample-run-list-2026-11-25.csv'), pur = rd('sample-purchases-2026-11-25.csv');
+console.log('kinds', detectKind(inv), detectKind(hist), detectKind(run), detectKind(pur));
+const o = onboard({ name: 'Riverside Auto Group', auction: 'Southern Auto Auction', auctionDay: 'Wednesday', buyers: [{ code: 'R' }, { code: 'J' }], dupPrefixes: ['RRR'] }, { invRows: inv, invFile: 'inv', histRows: hist, histFile: 'h' });
+const b = o.bundle; console.log('onboard', b.snapshots[0].units.length, 'excluded', o.excluded, 'hist', b.history.length, 'unmapped', o.unmapped, 'buyers', b.history.filter(h=>h.buyer!=='UNKNOWN').length);
+const w = buildWeek(b, { runRows: run, runFile: 'run', auction: '2026-11-25' });
+console.log('week', w.tiers, 'sheet', w.runSheetCount, 'rows', w.rows.length, 'dq', w.dq);
+console.log(w.rows.filter(r=>r.tier==='A'||r.tier==='B').slice(0,6).map(r=>[r.tier,r.fit,r.year,r.make,r.model,r.seller,r.sellerClass,r.aging,r.pressure].join(' ')));
+const c = closeWeek({ ...b, weeks: [w] }, w, pur, 'pur');
+console.log('graded', c.week.purchases.map(p => [p.onList, p.delivered?.tier, p.replay?.tier, p.base].join(' ')), 'added', c.historyAdded.length, c.unmapped);

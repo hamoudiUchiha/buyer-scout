@@ -1,0 +1,20 @@
+{
+  "name": "buyer-scout-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/make_demo.mjs",
+    "build": "node scripts/make_demo.mjs && node build.mjs",
+    "test": "node test/sample_flow.mjs"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1",
+    "papaparse": "^5.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

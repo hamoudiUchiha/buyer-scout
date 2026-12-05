@@ -1,0 +1,12 @@
+node_modules/
+app/dist/
+app/build-tmp/
+app/data/
+scoring/output/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.mp4
+*.xls
+*.xlsx
