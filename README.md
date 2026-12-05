@@ -189,4 +189,4 @@ music was synthesized in Python.
 
 ## Team
 
-TEAM_NAMES · Fall 2026
+Kaan Ates Boyaci · Mohamad Ali Hamadi · Nehal Jaiswal · Fall 2026

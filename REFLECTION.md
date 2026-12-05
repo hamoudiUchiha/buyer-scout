@@ -1,6 +1,5 @@
 # Reflection
 
-<!-- DRAFT: written as a starting point. Edit it into your own words before submitting. -->
 
 ## What worked
 
